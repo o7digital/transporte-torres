@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 
 const Icon = ({ name, className = "h-6 w-6" }) => {
@@ -143,11 +143,33 @@ const Icon = ({ name, className = "h-6 w-6" }) => {
         <path d="m9 18 6-6-6-6" />
       </svg>
     ),
+    menu: (
+      <svg {...common}>
+        <path d="M4 6h16" />
+        <path d="M4 12h16" />
+        <path d="M4 18h16" />
+      </svg>
+    ),
+    close: (
+      <svg {...common}>
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    ),
   };
   return icons[name] || icons.check;
 };
 
 export default function TransportesTorresAldarMockup() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const navItems = [
+    { href: "#soluciones", label: "Soluciones" },
+    { href: "#tracking", label: "Tracking" },
+    { href: "#operacion", label: "Operación" },
+    { href: "#contacto", label: "Cotizar" },
+  ];
+
   const metrics = [
     { value: "2-8°C", label: "Cadena de frío" },
     { value: "24/7", label: "Monitoreo operativo" },
@@ -196,43 +218,76 @@ export default function TransportesTorresAldarMockup() {
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)] bg-[size:80px_80px] opacity-[0.18]" />
         <div className="absolute left-1/2 top-20 -z-10 h-[650px] w-[650px] -translate-x-1/2 rounded-full bg-cyan-400/10 blur-3xl" />
 
-        <header className="relative z-20 mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-8">
-          <div className="flex items-center gap-4">
-            <div className="relative grid h-14 w-14 place-items-center rounded-2xl bg-white text-cyan-950 shadow-2xl shadow-cyan-950/40">
-              <div className="absolute -right-1 -top-1 h-4 w-4 rounded-full bg-emerald-400 ring-4 ring-[#06131f]" />
-              <Icon name="file" className="h-8 w-8" />
+        <header className="relative z-30 mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+              <div className="relative grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white text-cyan-950 shadow-2xl shadow-cyan-950/40 sm:h-14 sm:w-14">
+                <div className="absolute -right-1 -top-1 h-4 w-4 rounded-full bg-emerald-400 ring-4 ring-[#06131f]" />
+                <Icon name="file" className="h-7 w-7 sm:h-8 sm:w-8" />
+              </div>
+              <div className="min-w-0">
+                <p className="truncate text-base font-black tracking-tight sm:text-xl">
+                  Transportes Torres Aldar
+                </p>
+                <p className="truncate text-[9px] font-semibold uppercase tracking-[0.18em] text-cyan-100/70 sm:text-[11px] sm:tracking-[0.28em]">
+                  Medical cold chain logistics
+                </p>
+              </div>
             </div>
-            <div>
-              <p className="text-xl font-black tracking-tight">
-                Transportes Torres Aldar
-              </p>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-cyan-100/70">
-                Medical cold chain logistics
-              </p>
-            </div>
+
+            <nav className="hidden items-center gap-8 rounded-full border border-white/10 bg-white/[0.06] px-6 py-3 text-sm text-cyan-50/80 backdrop-blur-xl lg:flex">
+              {navItems.map((item) => (
+                <a key={item.href} href={item.href} className="hover:text-white">
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+
+            <a
+              href="#contacto"
+              className="hidden items-center gap-2 rounded-full bg-emerald-300 px-5 py-3 text-sm font-black text-slate-950 shadow-xl shadow-emerald-950/30 transition hover:-translate-y-0.5 hover:bg-emerald-200 lg:flex"
+            >
+              Solicitar ruta <Icon name="chevron" className="h-4 w-4" />
+            </a>
+
+            <button
+              type="button"
+              aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen((open) => !open)}
+              className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-white/10 bg-white/[0.08] text-white shadow-xl shadow-black/20 backdrop-blur-xl transition hover:bg-white/[0.14] lg:hidden"
+            >
+              <Icon
+                name={mobileMenuOpen ? "close" : "menu"}
+                className="h-6 w-6"
+              />
+            </button>
           </div>
 
-          <nav className="hidden items-center gap-8 rounded-full border border-white/10 bg-white/[0.06] px-6 py-3 text-sm text-cyan-50/80 backdrop-blur-xl lg:flex">
-            <a href="#soluciones" className="hover:text-white">
-              Soluciones
-            </a>
-            <a href="#tracking" className="hover:text-white">
-              Tracking
-            </a>
-            <a href="#operacion" className="hover:text-white">
-              Operación
-            </a>
-            <a href="#contacto" className="hover:text-white">
-              Cotizar
-            </a>
-          </nav>
-
-          <a
-            href="#contacto"
-            className="hidden items-center gap-2 rounded-full bg-emerald-300 px-5 py-3 text-sm font-black text-slate-950 shadow-xl shadow-emerald-950/30 transition hover:-translate-y-0.5 hover:bg-emerald-200 sm:flex"
-          >
-            Solicitar ruta <Icon name="chevron" className="h-4 w-4" />
-          </a>
+          {mobileMenuOpen && (
+            <div className="absolute left-4 right-4 top-[76px] z-40 overflow-hidden rounded-[1.75rem] border border-white/12 bg-[#071827]/95 p-3 shadow-2xl shadow-black/50 backdrop-blur-2xl sm:left-6 sm:right-6 sm:top-[92px] lg:hidden">
+              <nav className="grid gap-2">
+                {navItems.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-between rounded-2xl px-4 py-4 text-base font-bold text-cyan-50/85 transition hover:bg-white/[0.08] hover:text-white"
+                  >
+                    {item.label}
+                    <Icon name="chevron" className="h-4 w-4 text-emerald-300" />
+                  </a>
+                ))}
+              </nav>
+              <a
+                href="#contacto"
+                onClick={() => setMobileMenuOpen(false)}
+                className="mt-3 flex items-center justify-center gap-2 rounded-full bg-emerald-300 px-5 py-4 text-sm font-black text-slate-950 shadow-xl shadow-emerald-950/30"
+              >
+                Solicitar ruta <Icon name="chevron" className="h-4 w-4" />
+              </a>
+            </div>
+          )}
         </header>
 
         <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-6 pb-20 pt-10 lg:grid-cols-[0.92fr_1.08fr] lg:px-8 lg:pt-16">
